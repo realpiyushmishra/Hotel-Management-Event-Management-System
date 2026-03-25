@@ -46,7 +46,6 @@ INSTALLED_APPS = [
     'rooms',
     'spas',
     'notifications',
-    'widget_tweaks',
 ]
 
 MIDDLEWARE = [
@@ -132,18 +131,3 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AUTH_USER_MODEL = 'accounts.User'
 
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
-
-from django.contrib.messages import constants as messages
-MESSAGE_TAGS = {
-    messages.DEBUG: 'secondary',
-    messages.INFO: 'info',
-    messages.SUCCESS: 'success',
-    messages.WARNING: 'warning',
-    messages.ERROR: 'danger',  # This is important: Django's 'error' becomes Bootstrap's 'danger'
-}
-
-# Razorpay credentials
-RAZORPAY_KEY_ID = 'rzp_test_R5AOUsmTK6YiHE'
-RAZORPAY_KEY_SECRET = 'iZ3zgCrnhBAiFtUfok8WVvrv'

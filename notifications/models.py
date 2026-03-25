@@ -7,4 +7,3 @@ class Notification(models.Model):
     message = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
     sent_to = models.ManyToManyField(User)
-    is_read = models.BooleanField(default=False)

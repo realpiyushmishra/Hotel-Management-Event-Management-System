@@ -1,192 +1,433 @@
-{% extends 'base.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book a Room | The Grand Retreat</title>
 
-{% block title %}Rooms | The Grand Retreat{% endblock %}
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: #f8f9fa;
+    }
 
-{% block content %}
-<style>
-  body { font-family: 'Open Sans', sans-serif; background-color: #f8f9fa; }
-  h1, h2, h3 { font-family: 'Playfair Display', serif; }
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
 
-  .hero-section {
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
-    url('https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg') center/cover no-repeat;
-    color: #fff; padding: 100px 20px; text-align: center;
-  }
+    .navbar {
+      background-color: #000;
+    }
 
-  .btn-gold { background-color: #d4af37; color: #000; font-weight: 600; border-radius: 50px; }
-  .btn-gold:hover { background-color: #b9982e; color: #fff; }
+    .navbar-brand,
+    .nav-link {
+      color: #fff !important;
+    }
 
-  .room-card img { border-top-left-radius: 15px; border-top-right-radius: 15px; height: 230px; object-fit: cover; }
-  .room-card { border: none; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: transform 0.3s ease; }
-  .room-card:hover { transform: translateY(-5px); }
+    .nav-link:hover {
+      color: #d4af37 !important;
+    }
 
-  .form-label { font-weight: 600; }
-  .modal-content { background-color: #1c1c1c; border-radius: 10px; color: white; }
-  .form-control { background-color: #2c2c2c; border: 1px solid #555; color: #fff; }
-  .form-control:focus { border-color: #d4af37; box-shadow: none; }
-</style>
+    .hero-section {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url('https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg') center/cover no-repeat;
+      color: #fff;
+      padding: 100px 20px;
+      text-align: center;
+    }
 
-<!-- Messages -->
-{% if messages %}
-  <div class="container mt-3">
-    {% for message in messages %}
-      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-        {{ message }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    .btn-gold {
+      background-color: #d4af37;
+      color: #000;
+      font-weight: 600;
+      border-radius: 50px;
+    }
+
+    .btn-gold:hover {
+      background-color: #b9982e;
+      color: #fff;
+    }
+
+    .room-card img {
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .room-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .room-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .form-label {
+      font-weight: 600;
+    }
+
+    .modal-content {
+      background-color: #1c1c1c;
+      border-radius: 10px;
+      color: white;
+    }
+
+    .nav-tabs .nav-link.active {
+      background-color: transparent;
+      border: none;
+      color: #d4af37;
+      font-weight: bold;
+    }
+
+    .nav-tabs .nav-link {
+      color: #aaa;
+    }
+
+    .form-control {
+      background-color: #2c2c2c;
+      border: 1px solid #555;
+      color: #fff;
+    }
+
+    .form-control:focus {
+      border-color: #d4af37;
+      box-shadow: none;
+    }
+
+    .footer-link {
+      display: block;
+      color: #ccc;
+      margin-bottom: 0.5rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      color: #d4af37;
+      padding-left: 5px;
+    }
+  </style>
+</head>
+<body>
+<!-- existing HTML content remains unchanged -->
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="Home.html">The Grand Retreat</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+          <ul class="navbar-nav mb-2 mb-lg-0 align-items-center gap-3">
+            <li class="nav-item"><a class="nav-link" href="room.html">Rooms</a></li>
+            <li class="nav-item"><a class="nav-link" href="dinish.html">Dining</a></li>
+            <li class="nav-item"><a class="nav-link" href="spa.html">Spa</a></li>
+            <li class="nav-item"><a class="nav-link" href="event.html">Events</a></li>
+            <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+            <li class="nav-item">
+              <a class="btn btn-outline-light btn-sm rounded-pill px-3" href="#" data-bs-toggle="modal" data-bs-target="#authModal" onclick="showTab('login')">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="btn btn-gold btn-sm rounded-pill px-3" href="#" data-bs-toggle="modal" data-bs-target="#authModal" onclick="showTab('register')">Register</a>
+            </li>
+        </ul>
+        </div>
       </div>
-    {% endfor %}
-  </div>
-{% endif %}
+    </nav>
 
-<!-- Hero Section -->
-<section class="hero-section">
-  <div class="container">
-    <h1 class="display-5 fw-bold">Book Your Stay</h1>
-    <p class="lead">Select your room and enjoy a luxurious experience</p>
-  </div>
-</section>
+    <!-- Login/Register Modal -->
+    <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-4">
+             <div class="d-flex justify-content-end">
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+          <ul class="nav nav-tabs justify-content-center mb-3" id="authTabs" role="tablist">
+            <li class="nav-item">
+              <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-tab-pane" type="button">Login</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-tab-pane" type="button">Register</button>
+            </li>
+          </ul>
 
-<!-- Room Cards -->
-<section class="container py-5" data-aos="fade-up">
-  <div class="row g-4">
-    {% for room in rooms %}
-    <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:100 }}">
-      <div class="card room-card">
-        {% if room.image %}
-          <img src="{{ room.image.url }}" class="card-img-top" alt="{{ room.room_type }}" />
-        {% endif %}
-        <div class="card-body">
-          <h5 class="card-title">{{ room.room_type }} (Room {{ room.room_number }})</h5>
-          <p class="card-text text-muted">₹{{ room.price_per_night }}/night</p>
-          {% if room.is_available %}
-              <span class="badge bg-success mb-2">Available</span>
-             
-            <button class="btn btn-gold w-100 book-btn"
-                    data-bs-toggle="modal"
-                    data-bs-target="#bookingModal"
-                    data-room="{{ room.id }}"
-                    data-room-number="{{ room.room_number }}"
-                    data-price="{{ room.price_per_night }}">
-              Book Now
-            </button>
-          {% else %}
-            <span class="badge bg-danger mb-2">Booked</span>
-            <button class="btn btn-secondary w-100" disabled>Unavailable</button>
-          {% endif %}
+          <div class="tab-content">
+            <!-- Login Tab -->
+            <div class="tab-pane fade show active" id="login-tab-pane">
+              <h4 class="text-center text-gold">Welcome Back</h4>
+              <form>
+                <div class="mb-3">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-control" placeholder="Enter email" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Password</label>
+                  <input type="password" class="form-control" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-gold w-100 mt-3">Login</button>
+              </form>
+            </div>
+
+            <!-- Register Tab -->
+            <div class="tab-pane fade" id="register-tab-pane">
+              <h4 class="text-center text-gold">Create Account</h4>
+              <form>
+                <div class="mb-3">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-control" placeholder="Enter full name" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-control" placeholder="Enter email" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Password</label>
+                  <input type="password" class="form-control" placeholder="Create password" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Confirm Password</label>
+                  <input type="password" class="form-control" placeholder="Repeat password" required>
+                </div>
+                <button type="submit" class="btn btn-gold w-100 mt-3">Register</button>
+              </form>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-    {% endfor %}
-  </div>
-</section>
 
-<!-- Booking Modal -->
-<div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content rounded-4 shadow">
-      <div class="modal-header border-0">
-        <h5 class="modal-title" id="bookingModalLabel">Book Your Room</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Book Your Stay</h1>
+      <p class="lead">Select your room and enjoy a luxurious experience</p>
+    </div>
+  </section>
+
+  <!-- Room Cards -->
+  <section class="container py-5" data-aos="fade-up">
+    <div class="row g-4">
+      <!-- Room 1 -->
+      <div class="col-md-4" data-aos="fade-up">
+        <div class="card room-card">
+          <img src="hotelm1.avif" class="card-img-top" alt="Luxury Suite" />
+          <div class="card-body">
+            <h5 class="card-title">Luxury Suite</h5>
+            <p class="card-text text-muted">₹12,000/night - Private balcony, king bed, spa access</p>
+            <button class="btn btn-gold w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Now</button>
+          </div>
+        </div>
       </div>
-      <div class="modal-body">
-        <form method="POST" action="">
-          {% csrf_token %}
-          <input type="hidden" name="room" id="room_id" />
 
-          <div class="mb-3">
-            <label class="form-label">Room Number</label>
-            <input type="text" id="room_number_display" class="form-control" readonly />
+      <!-- Room 2 -->
+     <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card room-card">
+          <img src="hotelm1.avif" class="card-img-top" alt="Executive Suite" />
+          <div class="card-body">
+            <h5 class="card-title">Executive Suite</h5>
+            <p class="card-text text-muted">₹10,000/night - Office space, ocean view</p>
+            <button class="btn btn-gold w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Now</button>
           </div>
+        </div>
+      </div>
 
-          <div class="row mb-3">
-            <div class="col">
-              <label class="form-label">Check-in</label>
-             <select name="check_in" class="form-control" id="check_in" required></select>
+      <!-- Room 3 -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card room-card">
+          <img src="hotelm1.avif" class="card-img-top" alt="Executive Suite" />
+          <div class="card-body">
+            <h5 class="card-title">Executive Suite</h5>
+            <p class="card-text text-muted">₹10,000/night - Office space, ocean view</p>
+            <button class="btn btn-gold w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Now</button>
+          </div>
+        </div>
+      </div>
+      <!-- Rom 4 -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card room-card">
+          <img src="hotelm1.avif" class="card-img-top" alt="Executive Suite" />
+          <div class="card-body">
+            <h5 class="card-title">Executive Suite</h5>
+            <p class="card-text text-muted">₹10,000/night - Office space, ocean view</p>
+            <button class="btn btn-gold w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Now</button>
+          </div>
+        </div>
+      </div>
+      <!-- Room 5 -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card room-card">
+          <img src="hotelm1.avif" class="card-img-top" alt="Executive Suite" />
+          <div class="card-body">
+            <h5 class="card-title">Executive Suite</h5>
+            <p class="card-text text-muted">₹10,000/night - Office space, ocean view</p>
+            <button class="btn btn-gold w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Now</button>
+          </div>
+        </div>
+      </div>
+      <!-- Room 6 -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card room-card">
+          <img src="hotelm1.avif" class="card-img-top" alt="Executive Suite" />
+          <div class="card-body">
+            <h5 class="card-title">Executive Suite</h5>
+            <p class="card-text text-muted">₹10,000/night - Office space, ocean view</p>
+            <button class="btn btn-gold w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Now</button>
+          </div>
+        </div>
+      </div>
+      <!-- Room 7 -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card room-card">
+          <img src="hotelm1.avif" class="card-img-top" alt="Executive Suite" />
+          <div class="card-body">
+            <h5 class="card-title">Executive Suite</h5>
+            <p class="card-text text-muted">₹10,000/night - Office space, ocean view</p>
+            <button class="btn btn-gold w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Now</button>
+          </div>
+        </div>
+      </div>
+      <!-- Room 8 -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card room-card">
+          <img src="hotelm1.avif" class="card-img-top" alt="Executive Suite" />
+          <div class="card-body">
+            <h5 class="card-title">Executive Suite</h5>
+            <p class="card-text text-muted">₹10,000/night - Office space, ocean view</p>
+            <button class="btn btn-gold w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Now</button>
+          </div>
+        </div>
+      </div>
+      <!-- Room 9 -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card room-card">
+          <img src="hotelm1.avif" class="card-img-top" alt="Executive Suite" />
+          <div class="card-body">
+            <h5 class="card-title">Executive Suite</h5>
+            <p class="card-text text-muted">₹10,000/night - Office space, ocean view</p>
+            <button class="btn btn-gold w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Modal -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 shadow">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="bookingModalLabel">Book Your Room</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" placeholder="Enter your full name" required />
             </div>
-            <div class="col">
-              <label class="form-label">Check-out</label>
-              <select name="check_out" class="form-control" id="check_out" required></select>
+            <div class="mb-3">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-control" placeholder="Enter your email" required />
             </div>
-          </div>
-
-          <div id="priceEstimate" class="text-end text-white mb-2" style="display:none;">
-            Estimated Price: ₹<span id="estimatedPrice">0</span>
-          </div>
-
-          <button type="submit" class="btn btn-gold w-100">Confirm Booking</button>
-        </form>
+            <div class="row mb-3">
+              <div class="col">
+                <label class="form-label">Check-in</label>
+                <input type="date" class="form-control" required />
+              </div>
+              <div class="col">
+                <label class="form-label">Check-out</label>
+                <input type="date" class="form-control" required />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Guests</label>
+              <select class="form-select">
+                <option>1 Adult</option>
+                <option>2 Adults</option>
+                <option>2 Adults + 1 Child</option>
+                <option>3+ Guests</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-gold w-100">Confirm Booking</button>
+          </form>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<!-- JavaScript -->
+   <!-- Footer -->
+    <footer class="py-5 text-light" style="background: #000;">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <h4 class="fw-bold" style="color: #d4af37;">The Grand Retreat</h4>
+        <p class="">Immerse yourself in a world where comfort meets elegance. Experience tranquility in its purest form.</p>
+        <div class="d-flex mt-3">
+          <a href="#" class="me-3 text-light fs-5"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="me-3 text-light fs-5"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-light fs-5"><i class="bi bi-twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-2">
+        <h6 class="text-uppercase text-gold fw-semibold">Quick Links</h6>
+        <ul class="list-unstyled">
+          <li><a href="Home.html" class="footer-link">Home</a></li>
+          <li><a href="room.html" class="footer-link">Rooms</a></li>
+          <li><a href="dinish.html" class="footer-link">Dining</a></li>
+          <li><a href="event.html" class="footer-link">Events</a></li>
+          <li><a class="footer-link" href="spa.html">Spa</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3">
+        <h6 class="text-uppercase text-gold fw-semibold">Contact Us</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><i class="bi bi-geo-alt text-gold"></i> 123 Bliss Avenue, Serenity</li>
+          <li class="mb-2"><i class="bi bi-telephone text-gold"></i> +91 98765 43210</li>
+          <li><i class="bi bi-envelope text-gold"></i> info@grandretreat.com</li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3">
+        <h6 class="text-uppercase text-gold fw-semibold">Newsletter</h6>
+        <p class="small">Subscribe for exclusive offers and luxury updates.</p>
+        <form class="d-flex">
+          <input type="email" class="form-control form-control-sm rounded-0 border-0 bg-light" placeholder="Your email" />
+          <button class="btn btn-gold btn-sm rounded-0 px-3" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <hr class="mt-5" style="border-top: 1px solid rgba(255,255,255,0.1);" />
+
+    <p class="text-center mt-3 small ">&copy; 2024 The Grand Retreat. All rights reserved.</p>
+  </div>
+</footer>
+  <!-- Scripts -->
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>
-  const bookingButtons = document.querySelectorAll('.book-btn');
-  const roomIdInput = document.getElementById('room_id');
-  const roomNumberInput = document.getElementById('room_number_display');
-  const estimatedPriceElement = document.getElementById('estimatedPrice');
-  const priceEstimateContainer = document.getElementById('priceEstimate');
-  const checkInSelect = document.getElementById('check_in');
-  const checkOutSelect = document.getElementById('check_out');
+  AOS.init({ duration: 1000, once: true });
 
-  function formatDate(date) {
-    return date.toISOString().split('T')[0];
+  function showTab(type) {
+    const loginTab = new bootstrap.Tab(document.getElementById('login-tab'));
+    const registerTab = new bootstrap.Tab(document.getElementById('register-tab'));
+    if (type === 'login') loginTab.show();
+    else registerTab.show();
   }
-
-  function populateDateSelectors() {
-    const today = new Date();
-    const maxDays = 60;
-
-    // Clear previous options
-    checkInSelect.innerHTML = '';
-    checkOutSelect.innerHTML = '';
-
-    for (let i = 0; i <= maxDays; i++) {
-      const date = new Date(today);
-      date.setDate(today.getDate() + i);
-
-      const option = document.createElement('option');
-      option.value = formatDate(date);
-      option.textContent = date.toDateString();
-
-      checkInSelect.appendChild(option.cloneNode(true));
-      checkOutSelect.appendChild(option);
-    }
-
-    // Set default selection
-    checkInSelect.selectedIndex = 0;
-    checkOutSelect.selectedIndex = 1;
-  }
-
-  bookingButtons.forEach(button => {
-    button.addEventListener('click', function() {
-      roomIdInput.value = this.dataset.room;
-      roomIdInput.setAttribute('data-price', this.dataset.price);
-      roomNumberInput.value = this.dataset.roomNumber;
-      estimatedPriceElement.textContent = '0';
-      priceEstimateContainer.style.display = 'none';
-      populateDateSelectors();
-    });
-  });
-
-  function updatePrice() {
-    const checkInDate = new Date(checkInSelect.value);
-    const checkOutDate = new Date(checkOutSelect.value);
-    const pricePerNight = parseFloat(roomIdInput.getAttribute('data-price'));
-
-    if (checkInDate && checkOutDate && checkOutDate > checkInDate && pricePerNight) {
-      const nights = Math.floor((checkOutDate - checkInDate) / (1000 * 60 * 60 * 24));
-      const total = nights * pricePerNight;
-      estimatedPriceElement.textContent = total;
-      priceEstimateContainer.style.display = 'block';
-    } else {
-      priceEstimateContainer.style.display = 'none';
-    }
-  }
-
-  checkInSelect.addEventListener('change', updatePrice);
-  checkOutSelect.addEventListener('change', updatePrice);
 </script>
+</body>
+</html>
 
-{% endblock %}
+  
